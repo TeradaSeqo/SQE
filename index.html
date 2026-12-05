@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SQE</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar" aria-label="SQE window title bar">
+      <div class="window-brand" aria-label="SQE">
+        <span class="window-brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="window-title" data-window-title>SQE</span>
+      </div>
+      <nav class="app-menu" aria-label="Application menu">
+        <div class="menu-group">
+          <button class="menu-trigger" data-menu-toggle="file">File</button>
+          <div class="menu-popover hidden" id="fileMenu">
+            <button class="menu-item" id="newRecipe">New</button>
+            <button class="menu-item" id="openRecipe">Open…</button>
+            <button class="menu-item" id="saveRecipe">Save</button>
+            <button class="menu-item" id="saveAsRecipe">Save As…</button>
+            <div class="menu-separator"></div>
+            <button class="menu-item" id="exportAction">Export…</button>
+            <div class="menu-separator"></div>
+            <button class="menu-item" id="quitApp">Quit</button>
+          </div>
+        </div>
+        <div class="menu-group">
+          <button class="menu-trigger" data-menu-toggle="edit">Edit</button>
+          <div class="menu-popover hidden" id="editMenu">
+            <button class="menu-item" id="undoAction" disabled>Undo <span>Ctrl+Z</span></button>
+            <button class="menu-item" id="redoAction" disabled>Redo <span>Ctrl+Shift+Z</span></button>
+            <div class="menu-separator"></div>
+            <button class="menu-item" id="preferencesAction">Preferences…</button>
+          </div>
+        </div>
+        <div class="menu-group">
+          <button class="menu-trigger" data-menu-toggle="help">Help</button>
+          <div class="menu-popover hidden" id="helpMenu">
+            <button class="menu-item" disabled>Release Notes <span>Coming soon</span></button>
+          </div>
+        </div>
+      </nav>
+      <div class="window-controls" role="group" aria-label="Window controls">
+        <button type="button" class="window-control" data-window-action="minimize" title="Minimize" aria-label="Minimize window">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 7.5h8" /></svg>
+        </button>
+        <button type="button" class="window-control" data-window-action="maximize" title="Maximize" aria-label="Maximize window">
+          <svg data-window-icon="maximize" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.25" y="2.25" width="7.5" height="7.5" rx=".5" /></svg>
+          <svg data-window-icon="restore" viewBox="0 0 12 12" aria-hidden="true" hidden><path d="M4 2.25h5.75v5.5M8 4.25H2.25v5.5h5.5z" /></svg>
+        </button>
+        <button type="button" class="window-control close-control" data-window-action="close" title="Close" aria-label="Close window">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 3 6 6M9 3 3 9" /></svg>
+        </button>
+      </div>
+    </header>
+    <main class="split">
+      <section class="editor-panel" id="leftEditor" data-editor-area="left">
+        <div class="editor-header">
+          <select class="editor-type-select" data-editor-select="left" aria-label="Left editor type">
+            <option value="viewport" selected>2D Viewport</option><option value="nodes">Node Editor</option>
+          </select>
+          <div class="add-wrap editor-add-wrap" data-add-wrap="left" hidden>
+            <button class="primary" data-add-button="left">Add</button>
+            <div class="add-menu hidden" data-add-menu="left">
+              <div class="add-categories">
+                <button data-category="geometry">Geometry <span>›</span></button>
+                <button data-category="math">Math <span>›</span></button>
+                <button data-category="flow">Flow <span>›</span></button>
+                <button data-category="inputs">Input <span>›</span></button>
+                <button data-category="output">Output <span>›</span></button>
+              </div>
+              <div class="add-submenu hidden" data-add-submenu="left"></div>
+            </div>
+          </div>
+          <button type="button" class="heatmap-toggle" data-heatmap-toggle="left" aria-pressed="false"
+            title="Overlay every node by execution order, from first (dark) to last (bright)" hidden>Heatmap</button>
+        </div>
+        <div class="editor-content">
+          <div class="preview-area" data-preview-area="left"><svg class="paper-svg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+          <div class="node-editor-surface" data-node-editor="left" hidden>
+            <div class="graph-viewport" data-graph-viewport="left">
+              <div class="heatmap-legend" data-heatmap-legend="left" role="img"
+                aria-label="Heatmap gradient from first to last operation" hidden aria-hidden="true"></div>
+              <div class="graph-world"><svg class="wires" xmlns="http://www.w3.org/2000/svg"></svg><div class="graph-nodes"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="editor-splitter" role="separator" aria-orientation="vertical"
+        aria-label="Resize editor areas" tabindex="0"></div>
+      <section class="editor-panel" id="rightEditor" data-editor-area="right">
+        <div class="editor-header">
+          <select class="editor-type-select" data-editor-select="right" aria-label="Right editor type">
+            <option value="viewport">2D Viewport</option><option value="nodes" selected>Node Editor</option>
+          </select>
+          <div class="add-wrap editor-add-wrap" data-add-wrap="right">
+            <button class="primary" data-add-button="right">Add</button>
+            <div class="add-menu hidden" data-add-menu="right">
+              <div class="add-categories">
+                <button data-category="geometry">Geometry <span>›</span></button>
+                <button data-category="math">Math <span>›</span></button>
+                <button data-category="flow">Flow <span>›</span></button>
+                <button data-category="inputs">Input <span>›</span></button>
+                <button data-category="output">Output <span>›</span></button>
+              </div>
+              <div class="add-submenu hidden" data-add-submenu="right"></div>
+            </div>
+          </div>
+          <button type="button" class="heatmap-toggle" data-heatmap-toggle="right" aria-pressed="false"
+            title="Overlay every node by execution order, from first (dark) to last (bright)">Heatmap</button>
+        </div>
+        <div class="editor-content">
+          <div class="preview-area" data-preview-area="right" hidden><svg class="paper-svg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+          <div class="node-editor-surface" data-node-editor="right">
+            <div class="graph-viewport" data-graph-viewport="right">
+              <div class="heatmap-legend" data-heatmap-legend="right" role="img"
+                aria-label="Heatmap gradient from first to last operation" hidden aria-hidden="true"></div>
+              <div class="graph-world"><svg class="wires" xmlns="http://www.w3.org/2000/svg"></svg><div class="graph-nodes"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="preferencesOverlay" class="preferences-overlay hidden">
+      <section class="preferences-dialog" role="dialog" aria-modal="true" aria-labelledby="preferencesTitle">
+        <header class="preferences-titlebar">
+          <div>
+            <strong id="preferencesTitle">Preferences</strong>
+            <span>Application settings</span>
+          </div>
+          <button type="button" class="preferences-close" id="closePreferences" aria-label="Close Preferences">×</button>
+        </header>
+        <div class="preferences-layout">
+          <nav class="preferences-sidebar" aria-label="Preference sections">
+            <button type="button" class="preferences-tab active" id="themeTab">Theme</button>
+          </nav>
+          <main class="preferences-content">
+            <div id="themePalette" class="theme-palette"></div>
+          </main>
+        </div>
+      </section>
+    </div>
+    <div id="exportOverlay" class="preferences-overlay hidden">
+      <section class="export-dialog" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+        <header class="preferences-titlebar">
+          <div>
+            <strong id="exportTitle">Export</strong>
+            <span>Choose Output channels and file format</span>
+          </div>
+          <button type="button" class="preferences-close" id="closeExport" aria-label="Close Export">×</button>
+        </header>
+        <div class="export-content">
+          <section class="export-channel-section">
+            <h3>Output Channels</h3>
+            <div class="export-channel-list" id="exportChannels"></div>
+          </section>
+          <label class="export-format-field">
+            <span>Format</span>
+            <select id="exportFormat">
+              <option value="svg">SVG · Vector</option>
+              <option value="png">PNG · Raster</option>
+            </select>
+          </label>
+        </div>
+        <footer class="export-footer">
+          <span id="exportSummary">Select channels to export</span>
+          <div>
+            <button type="button" id="cancelExport">Cancel</button>
+            <button type="button" class="primary" id="startExport">Export</button>
+          </div>
+        </footer>
+      </section>
+    </div>
+    <div id="contextMenu" class="context-menu hidden">
+      <button data-command="duplicate">Duplicate <span>Ctrl+D</span></button>
+      <button data-command="delete">Delete <span>Del</span></button>
+    </div>
+    <span id="statusMessage" class="hidden"></span>
+  </div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

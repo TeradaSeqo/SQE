@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "name": "Demo 02 — Cyclic Value link",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "nodes": [
+    {
+      "id": "canvas",
+      "type": "canvas",
+      "name": "Canvas",
+      "params": {
+        "square": false,
+        "flipped": false
+      },
+      "ui": {
+        "x": 28,
+        "y": 320
+      }
+    },
+    {
+      "id": "math_a",
+      "type": "math",
+      "name": "Math",
+      "params": {
+        "operation": "ADD",
+        "inputs": {
+          "a": 10,
+          "b": 1,
+          "c": 0
+        },
+        "useClamp": false
+      },
+      "ui": {
+        "x": 320,
+        "y": 40
+      }
+    },
+    {
+      "id": "math_b",
+      "type": "math",
+      "name": "Math",
+      "params": {
+        "operation": "MULTIPLY",
+        "inputs": {
+          "a": 20,
+          "b": 2,
+          "c": 0
+        },
+        "useClamp": false
+      },
+      "ui": {
+        "x": 720,
+        "y": 40
+      }
+    },
+    {
+      "id": "math_c",
+      "type": "math",
+      "name": "Math",
+      "params": {
+        "operation": "SUBTRACT",
+        "inputs": {
+          "a": 30,
+          "b": 3,
+          "c": 0
+        },
+        "useClamp": false
+      },
+      "ui": {
+        "x": 720,
+        "y": 370
+      }
+    },
+    {
+      "id": "math_dependent",
+      "type": "math",
+      "name": "Math",
+      "params": {
+        "operation": "ADD",
+        "inputs": {
+          "a": 0,
+          "b": 1,
+          "c": 0
+        },
+        "useClamp": false
+      },
+      "ui": {
+        "x": 320,
+        "y": 390
+      }
+    },
+    {
+      "id": "math_independent",
+      "type": "math",
+      "name": "Math",
+      "params": {
+        "operation": "ADD",
+        "inputs": {
+          "a": 4,
+          "b": 5,
+          "c": 0
+        },
+        "useClamp": false
+      },
+      "ui": {
+        "x": 320,
+        "y": 720
+      }
+    },
+    {
+      "id": "divider_independent",
+      "type": "divider",
+      "name": "Divider",
+      "params": {
+        "orientation": "vertical",
+        "value": 0,
+        "flipped": false,
+        "pixelPerfect": true
+      },
+      "ui": {
+        "x": 720,
+        "y": 720
+      }
+    },
+    {
+      "id": "output",
+      "type": "output",
+      "name": "Output",
+      "ui": {
+        "x": 1130,
+        "y": 390
+      }
+    }
+  ],
+  "links": [
+    {
+      "from": {
+        "nodeId": "math_c",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "math_b",
+        "socket": "input"
+      },
+      "kind": "flow"
+    },
+    {
+      "from": {
+        "nodeId": "math_b",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "math_a",
+        "socket": "input"
+      },
+      "kind": "flow"
+    },
+    {
+      "from": {
+        "nodeId": "math_a",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "math_dependent",
+        "socket": "input"
+      },
+      "kind": "flow"
+    },
+    {
+      "from": {
+        "nodeId": "math_dependent",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "math_independent",
+        "socket": "input"
+      },
+      "kind": "flow"
+    },
+    {
+      "from": {
+        "nodeId": "math_independent",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "divider_independent",
+        "socket": "input"
+      },
+      "kind": "flow"
+    },
+    {
+      "from": {
+        "nodeId": "divider_independent",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "output",
+        "socket": "input"
+      },
+      "kind": "flow"
+    },
+    {
+      "from": {
+        "nodeId": "math_b",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "math_a",
+        "socket": "input-a"
+      },
+      "kind": "value"
+    },
+    {
+      "from": {
+        "nodeId": "math_c",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "math_b",
+        "socket": "input-a"
+      },
+      "kind": "value"
+    },
+    {
+      "from": {
+        "nodeId": "math_a",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "math_c",
+        "socket": "input-a"
+      },
+      "kind": "value"
+    },
+    {
+      "from": {
+        "nodeId": "math_a",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "math_dependent",
+        "socket": "input-a"
+      },
+      "kind": "value"
+    },
+    {
+      "from": {
+        "nodeId": "math_independent",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "divider_independent",
+        "socket": "value"
+      },
+      "kind": "value"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "sqe",
+  "productName": "SQE",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A node-based vector composition editor for Windows.",
+  "main": "main.cjs",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check main.cjs && node --check preload.cjs && node --check src/app.js && node --check src/engine.js && node --check src/theme.js && node --check src/heatmap.js",
+    "validate": "npm run check && npm test"
+  },
+  "devDependencies": {
+    "electron": "45.4.1"
+  }
+}

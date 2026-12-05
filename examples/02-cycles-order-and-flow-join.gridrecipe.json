@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "name": "Graph mechanics — cycles, order and Flow Join",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "nodes": [
+    {
+      "id": "value_8",
+      "type": "value",
+      "name": "Value",
+      "params": {
+        "value": 8
+      },
+      "ui": {
+        "x": 40,
+        "y": 100
+      }
+    },
+    {
+      "id": "value_2",
+      "type": "value",
+      "name": "Value",
+      "params": {
+        "value": 2
+      },
+      "ui": {
+        "x": 40,
+        "y": 280
+      }
+    },
+    {
+      "id": "pair1_a",
+      "type": "math",
+      "name": "Math",
+      "params": {
+        "operation": "SUBTRACT",
+        "inputs": {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        },
+        "useClamp": false
+      },
+      "ui": {
+        "x": 390,
+        "y": 70
+      }
+    },
+    {
+      "id": "pair1_b",
+      "type": "math",
+      "name": "Math",
+      "params": {
+        "operation": "SUBTRACT",
+        "inputs": {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        },
+        "useClamp": false
+      },
+      "ui": {
+        "x": 740,
+        "y": 70
+      }
+    },
+    {
+      "id": "pair2_b",
+      "type": "math",
+      "name": "Math",
+      "params": {
+        "operation": "SUBTRACT",
+        "inputs": {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        },
+        "useClamp": false
+      },
+      "ui": {
+        "x": 390,
+        "y": 340
+      }
+    },
+    {
+      "id": "pair2_a",
+      "type": "math",
+      "name": "Math",
+      "params": {
+        "operation": "SUBTRACT",
+        "inputs": {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        },
+        "useClamp": false
+      },
+      "ui": {
+        "x": 740,
+        "y": 340
+      }
+    },
+    {
+      "id": "cycle_a",
+      "type": "math",
+      "name": "Math",
+      "params": {
+        "operation": "ADD",
+        "inputs": {
+          "a": 0,
+          "b": 1,
+          "c": 0
+        },
+        "useClamp": false
+      },
+      "ui": {
+        "x": 390,
+        "y": 650
+      }
+    },
+    {
+      "id": "cycle_b",
+      "type": "math",
+      "name": "Math",
+      "params": {
+        "operation": "ADD",
+        "inputs": {
+          "a": 0,
+          "b": 2,
+          "c": 0
+        },
+        "useClamp": false
+      },
+      "ui": {
+        "x": 740,
+        "y": 650
+      }
+    },
+    {
+      "id": "join",
+      "type": "join",
+      "name": "Join",
+      "params": {},
+      "ui": {
+        "x": 1160,
+        "y": 220
+      }
+    },
+    {
+      "id": "output",
+      "type": "output",
+      "name": "Output",
+      "params": {},
+      "ui": {
+        "x": 1510,
+        "y": 220
+      }
+    }
+  ],
+  "links": [
+    {
+      "from": {
+        "nodeId": "value_8",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "pair1_a",
+        "socket": "input-a"
+      },
+      "kind": "value"
+    },
+    {
+      "from": {
+        "nodeId": "value_2",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "pair1_a",
+        "socket": "input-b"
+      },
+      "kind": "value"
+    },
+    {
+      "from": {
+        "nodeId": "value_2",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "pair1_b",
+        "socket": "input-a"
+      },
+      "kind": "value"
+    },
+    {
+      "from": {
+        "nodeId": "value_8",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "pair1_b",
+        "socket": "input-b"
+      },
+      "kind": "value"
+    },
+    {
+      "from": {
+        "nodeId": "value_2",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "pair2_b",
+        "socket": "input-a"
+      },
+      "kind": "value"
+    },
+    {
+      "from": {
+        "nodeId": "value_8",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "pair2_b",
+        "socket": "input-b"
+      },
+      "kind": "value"
+    },
+    {
+      "from": {
+        "nodeId": "value_8",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "pair2_a",
+        "socket": "input-a"
+      },
+      "kind": "value"
+    },
+    {
+      "from": {
+        "nodeId": "value_2",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "pair2_a",
+        "socket": "input-b"
+      },
+      "kind": "value"
+    },
+    {
+      "from": {
+        "nodeId": "cycle_a",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "cycle_b",
+        "socket": "input-a"
+      },
+      "kind": "value"
+    },
+    {
+      "from": {
+        "nodeId": "cycle_b",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "cycle_a",
+        "socket": "input-a"
+      },
+      "kind": "value"
+    },
+    {
+      "from": {
+        "nodeId": "pair1_a",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "pair1_b",
+        "socket": "input"
+      },
+      "kind": "flow"
+    },
+    {
+      "from": {
+        "nodeId": "pair1_b",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "join",
+        "socket": "input-a"
+      },
+      "kind": "flow"
+    },
+    {
+      "from": {
+        "nodeId": "pair2_b",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "pair2_a",
+        "socket": "input"
+      },
+      "kind": "flow"
+    },
+    {
+      "from": {
+        "nodeId": "pair2_a",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "join",
+        "socket": "input-b"
+      },
+      "kind": "flow"
+    },
+    {
+      "from": {
+        "nodeId": "join",
+        "socket": "output"
+      },
+      "to": {
+        "nodeId": "output",
+        "socket": "input"
+      },
+      "kind": "flow"
+    }
+  ]
+}
